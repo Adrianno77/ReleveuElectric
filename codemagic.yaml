@@ -9,6 +9,15 @@ workflows:
     environment:
       xcode: latest
     scripts:
+      - name: Așază fișierele
+        script: |
+          # Codul stă direct în rădăcina repository-ului. Folderele vechi din App se ignoră.
+          if ls *.swift >/dev/null 2>&1; then
+            rm -rf App/Core App/UI
+            mkdir -p App/Cod
+            mv *.swift App/Cod/
+          fi
+          ls -R App
       - name: Generează proiectul Xcode
         script: |
           which xcodegen || brew install xcodegen
