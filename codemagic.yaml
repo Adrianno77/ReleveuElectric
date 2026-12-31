@@ -11,9 +11,15 @@ workflows:
     scripts:
       - name: Așază fișierele
         script: |
-          # Codul stă direct în rădăcina repository-ului. Folderele vechi din App se ignoră.
+          # Se folosește cea mai nouă arhivă ReleveuElectric-*.zip, dacă există.
+          ZIP=$(ls ReleveuElectric-*.zip 2>/dev/null | sort -V | tail -1)
+          if [ -n "$ZIP" ]; then
+            echo "Versiunea folosită: $ZIP"
+            rm -f *.swift
+            unzip -o -q "$ZIP" -x codemagic.yaml
+          fi
           if ls *.swift >/dev/null 2>&1; then
-            rm -rf App/Core App/UI
+            rm -rf App/Core App/UI App/Cod
             mkdir -p App/Cod
             mv *.swift App/Cod/
           fi
