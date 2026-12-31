@@ -12,11 +12,12 @@ targets:
       path: Generated/Info.plist
       properties:
         CFBundleDisplayName: Releveu Electric
-        CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "1"
+        CFBundleShortVersionString: "1.4"
+        CFBundleVersion: "6"
         CFBundleDevelopmentRegion: ro
         CFBundleLocalizations: [ro]
         NSCameraUsageDescription: Camera și LiDAR-ul sunt folosite pentru scanarea încăperii.
+        NSLocalNetworkUsageDescription: Trimite imaginea AR și planul către un PC sau televizor din rețeaua ta.
         UILaunchScreen: {}
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
